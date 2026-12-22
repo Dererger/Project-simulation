@@ -1,0 +1,25 @@
+import turtle
+class Bot:
+    def __init__(self):
+        self.x = 10
+        self.y = 10
+    def movex(self):
+        self.x += 10
+    def movexend(self):
+        self.x -= 10
+    def movey(self):
+        self.y += 10
+    def moveyend(self):
+        self.y -= 10
+    def coords(self):
+        return (self.x, self.y)
+    def draw(self,turtle):
+        turtle.goto(self.coords())
+        turtle.color('red')
+        turtle.begin_fill()
+        turtle.circle(self.x, self.y)
+        turtle.end_fill()
+
+turtle = turtle.Turtle()
+bot = Bot()
+bot.draw(turtle)
