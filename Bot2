@@ -1,0 +1,96 @@
+import pygame as pg
+import time
+import random
+class Bot:
+    def __init__(self):
+        self.x = 10
+        self.y = 10
+        self.energy=1000
+        self.radius = 10
+    def movex(self):
+        if(self.energy > 0):
+            self.x += 10
+            self.energy -= 10
+    def movexend(self):
+        if (self.energy > 0):
+            self.x -= 10
+            self.energy -= 10
+    def movey(self):
+        if (self.energy > 0):
+            self.y += 10
+            self.energy -= 10
+    def moveyend(self):
+        if (self.energy > 0):
+            self.y -= 10
+            self.energy -= 10
+    def coords(self):
+        return (self.x, self.y)
+    def draw(self,world):
+        pg.draw.circle(world, (255, 0, 0), self.coords(),self.radius)
+    def print(self):
+        print(self.energy)
+    def upenergy(self,energy):
+        self.energy += energy
+    def radret(self):
+        return(self.radius)
+
+class World:
+    def __init__(self,height,width):
+        self.world = pg.display.set_mode((height,width))
+        self.height = height
+        self.width = width
+        self.Bots=[]
+        self.Fruits=[]
+    def draw(self):
+        self.world.fill((255, 255, 255))
+        for bot in self.Bots:
+            bot.draw(self.world)
+        for fruit in self.Fruits:
+            fruit.draw(self.world)
+            for bot in self.Bots:
+                if((bot.coords()[0] - fruit.coords()[0])^2+(bot.coords()[1] - fruit.coords()[1])^2)<=(bot.radret()+fruit.radret())^2:
+                    bot.energy += fruit.energy
+
+        pg.display.update()
+    def addB(self,bot):
+        self.Bots.append(bot)
+    def gener(self):
+        for i in range(random.randint(3, 12)):
+            fruit = Fruit(random.randint(1,self.height),random.randint(1,self.width))
+            self.Fruits.append(fruit)
+
+class Fruit:
+    def __init__(self,x,y):
+        self.x = x
+        self.y = y
+        self.energy =100
+        self.radius = 5
+    def draw(self,world):
+        pg.draw.circle(world, (255, 0, 255), (self.x, self.y), self.radius)
+    def coords(self):
+        return (self.x, self.y)
+    def energy(self):
+        return self.energy
+    def radret(self):
+        return(self.radius)
+
+world = World(1000,800)
+bot = Bot()
+world.addB(bot)
+world.gener()
+t=True
+while(t):
+    world.draw()
+    bot.print()
+    for event in pg.event.get():
+        if event.type == pg.QUIT:
+            t = False
+        if(event.type == pg.KEYDOWN and event.key == pg.K_d):
+            bot.movex()
+        if (event.type == pg.KEYDOWN and event.key == pg.K_a):
+            bot.movexend()
+        if (event.type == pg.KEYDOWN and event.key == pg.K_s):
+            bot.movey()
+        if (event.type == pg.KEYDOWN and event.key == pg.K_w):
+            bot.moveyend()
+    time.sleep(0.01)
